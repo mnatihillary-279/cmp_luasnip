@@ -12,10 +12,8 @@ local defaults = {
 -- require('cmp').setup { sources = { { name = 'luasnip', opts = {...} } } }
 local function init_options(params)
 	params.option = vim.tbl_deep_extend('keep', params.option, defaults)
-	vim.validate({
-		use_show_condition = { params.option.use_show_condition, 'boolean' },
-		show_autosnippets  = { params.option.show_autosnippets,  'boolean' },
-	})
+	vim.validate('use_show_condition', params.option.use_show_condition, 'boolean')
+	vim.validate('show_autosnippets', params.option.show_autosnippets, 'boolean')
 end
 
 local snip_cache = {}
